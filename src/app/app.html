@@ -1,0 +1,105 @@
+<header></header>
+
+<main>
+  <section class="hero">
+    <div class="hero-image">
+      <img src="images/hero.jpg" alt="Featured Zanskar Story">
+    </div>
+    <div class="hero-card">
+      <span class="tag">Featured Story</span>
+      <h1>Beyond the Map:<br><span>Unseen Zanskar</span></h1>
+      <p>Journey into the heart of India's last frontier.</p>
+      <button class="btn-primary">Read Full Article</button>
+    </div>
+  </section>
+
+  <section class="journal">
+    <aside class="sidebar">
+      <input 
+        type="text" 
+        placeholder="Search journal..." 
+        [(ngModel)]="searchText" 
+        (input)="applyFilters()"
+        style="width: 100%; padding: 10px; margin-bottom: 15px; border-radius: 4px; border: 1px solid #ccc; box-sizing: border-box;"
+      >
+      
+      <h4>Journal Categories</h4>
+      <ul class="categories-list">
+        <li [class.active]="selectedCategory === 'All Stories'" (click)="selectCategory('All Stories')">All Stories</li>
+        <li [class.active]="selectedCategory === 'Destinations'" (click)="selectCategory('Destinations')">Destinations</li>
+        <li [class.active]="selectedCategory === 'Culture & Art'" (click)="selectCategory('Culture & Art')">Culture & Art</li>
+        <li [class.active]="selectedCategory === 'Guides'" (click)="selectCategory('Guides')">Guides</li>
+        <li [class.active]="selectedCategory === 'Food & Drink'" (click)="selectCategory('Food & Drink')">Food & Drink</li>
+      </ul>
+
+      <div style="margin-top: 20px; margin-bottom: 20px;">
+        <h4 style="margin-bottom: 8px;">Sort Stories</h4>
+        <select [(ngModel)]="selectedSort" (change)="applyFilters()" style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #ccc; box-sizing: border-box;">
+          <option value="latest">Latest</option>
+          <option value="popular">Popular</option>
+        </select>
+      </div>
+
+      <div class="newsletter-box">
+        <h3>The Weekly Wanderer</h3>
+        <p>Subscribe to receive travel stories.</p>
+        <input type="email" placeholder="Email address" [(ngModel)]="newsletterEmail" style="width: 100%; padding: 8px; margin-bottom: 10px; border-radius: 4px; border: 1px solid #ccc; box-sizing: border-box;">
+        <button class="btn-secondary" (click)="onSubscribe()" style="width: 100%;">Subscribe</button>
+      </div>
+    </aside>
+
+    <div class="content">
+      <h2>The Journal</h2>
+      <div class="blog-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;">
+        <div class="blog-card" *ngFor="let blog of displayedBlogs" style="border: 1px solid #eee; border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+          <div class="blog-img-wrapper" style="width: 100%; height: 200px; overflow: hidden;">
+            <img [src]="blog.image" [alt]="blog.title" style="width: 100%; height: 100%; object-fit: cover;">
+          </div>
+          <div class="blog-card-content" style="padding: 15px;">
+            <h3 style="margin-top: 0; font-size: 1.2rem;">{{ blog.title }}</h3>
+            <p style="color: #666; font-size: 0.9rem; line-height: 1.4;">{{ blog.description }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 30px;" *ngIf="filteredBlogs.length > visibleCount">
+        <button class="btn-primary" (click)="loadMore()" style="background-color: transparent; color: #1e3a2f; border: 1px solid #1e3a2f; padding: 10px 20px; cursor: pointer; border-radius: 4px;">
+          Load More Stories
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="packages" style="padding: 40px 20px; background-color: #f4f7f6;">
+    <div class="packages-header" style="text-align: center; margin-bottom: 30px;">
+      <h5>Limited Expedition</h5>
+      <h2>From Stories to Stamps:<br>Our Best-Selling Journeys</h2>
+      <p>Loved by our readers, crafted by our experts.</p>
+    </div>
+
+    <div class="package-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto;">
+      <div class="package-card" *ngFor="let pkg of packages" style="border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.05); text-align: left;">
+        <div class="package-img-wrapper" style="width: 100%; height: 200px; overflow: hidden;">
+          <img [src]="pkg.image" [alt]="pkg.packageName" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div class="package-card-content" style="padding: 20px;">
+          <h3 style="margin-top: 0; font-size: 1.1rem; min-height: 44px;">{{ pkg.packageName }}</h3>
+          <p class="price-label" style="margin: 10px 0 2px 0; font-size: 0.8rem; color: #888; text-transform: uppercase;">Starts From</p>
+          <h4 style="margin: 0 0 15px 0; font-size: 1.3rem; color: #1e3a2f;">₹{{ pkg.price.toLocaleString('en-IN') }}</h4>
+          <button class="btn-primary" style="width: 100%; padding: 10px; border-radius: 4px;">Details</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-box" style="text-align: center; padding: 40px 20px; max-width: 600px; margin: 0 auto;">
+    <h2>Join the Adventure</h2>
+    <p>Sign up for our newsletter to get weekly travel inspiration right in your inbox.</p>
+    <div class="footer-form" style="display: flex; gap: 10px; margin-top: 20px; justify-content: center;">
+      <input type="email" placeholder="Enter your email address" [(ngModel)]="newsletterEmail" style="padding: 10px; border: 1px solid #ccc; border-radius: 4px; width: 60%; box-sizing: border-box;">
+      <button class="btn-secondary" (click)="onSubscribe()" style="padding: 10px 20px;">Subscribe</button>
+    </div>
+  </div>
+</footer>
