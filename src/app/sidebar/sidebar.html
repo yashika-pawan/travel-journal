@@ -1,1 +1,52 @@
-<p>sidebar works!</p>
+<div class="sidebar">
+
+    <div class="search-box">
+
+        <i class="fas fa-search"></i>
+
+        <input
+            type="text"
+            placeholder="Search Journal..."
+            [(ngModel)]="searchText"
+            (ngModelChange)="searchChanged()">
+
+    </div>
+
+    <div class="category-box">
+
+        <h3>Journal Categories</h3>
+
+        <ul class="category-list">
+
+            <li
+                *ngFor="let item of categories"
+                (click)="selectCategory(item)"
+                [class.active]="selectedCategory===item">
+
+                {{item}}
+
+            </li>
+
+        </ul>
+
+    </div>
+
+    <div class="newsletter">
+
+        <h2>The Weekly Wanderer</h2>
+
+        <p>
+            Curated travel insights and hidden destinations delivered every Friday.
+        </p>
+
+        <input
+            type="email"
+            placeholder="Email Address">
+
+        <button>
+            Subscribe Now
+        </button>
+
+    </div>
+
+</div>

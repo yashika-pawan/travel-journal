@@ -1,1 +1,57 @@
-<p>blog-card works!</p>
+<div class="blog-card">
+
+    <div class="blog-image">
+
+        <img [src]="blog.image" [alt]="blog.title">
+
+        <span class="category">
+            {{blog.category}}
+        </span>
+
+    </div>
+
+    <div class="blog-content">
+
+        <div class="blog-info">
+
+            <span>{{blog.date}}</span>
+
+            <span>•</span>
+
+            <span>{{blog.readTime}}</span>
+
+        </div>
+
+        <h3>
+            {{blog.title}}
+        </h3>
+
+        <p>
+            {{blog.description}}
+        </p>
+
+        <div class="blog-footer">
+
+            <div class="author">
+
+                <img src="images/author1.jpg" alt="author">
+
+                <div>
+
+                    <strong>{{blog.author}}</strong>
+
+                    <small>Travel Writer</small>
+
+                </div>
+
+            </div>
+
+            <button class="arrow-btn">
+                <i class="fas fa-arrow-right"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+</div>

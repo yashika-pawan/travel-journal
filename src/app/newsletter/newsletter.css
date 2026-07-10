@@ -1,37 +1,83 @@
-.newsletter-box {
-  background-color: #1a3c34; /* Dark branding color from design */
-  color: white;
-  padding: 60px 40px; /* Increased padding as requested */
-  border-radius: 20px;
-  text-align: center;
-  max-width: 1000px;
-  margin: 50px auto;
+.newsletter{
+
+padding:80px 20px;
+
 }
 
-.newsletter-box h2 {
-  font-size: 2rem;
-  margin-bottom: 10px;
+.newsletter-box{
+
+max-width:900px;
+
+margin:auto;
+
+background:#14352e;
+
+color:white;
+
+padding:60px;
+
+border-radius:30px;
+
+text-align:center;
+
 }
 
-.newsletter-form {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 20px;
+.newsletter-box h2{
+
+font-size:42px;
+
+margin-bottom:20px;
+
 }
 
-.newsletter-input {
-  padding: 15px;
-  border-radius: 8px;
-  width: 300px;
-  border: none;
+.newsletter-box p{
+
+font-size:18px;
+
+margin-bottom:30px;
+
+color:#ddd;
+
 }
 
-.btn-subscribe {
-  padding: 15px 30px;
-  background-color: #e88e7d; /* Matching the accent color */
-  border: none;
-  border-radius: 8px;
-  color: white;
-  font-weight: bold;
+.newsletter-form{
+
+display:flex;
+
+gap:15px;
+
+justify-content:center;
+
+}
+
+.newsletter-form input{
+
+width:350px;
+
+padding:16px;
+
+border:none;
+
+border-radius:30px;
+
+font-size:15px;
+
+}
+
+.newsletter-form button{
+
+padding:16px 35px;
+
+border:none;
+
+border-radius:30px;
+
+background:#ef7f5b;
+
+color:white;
+
+cursor:pointer;
+
+font-size:16px;
+
 }

@@ -1,1 +1,37 @@
-<p>package-card works!</p>
+<div class="package-card">
+
+    <div class="package-image">
+
+        <img [src]="pkg.image" [alt]="pkg.title">
+
+        <span class="days">
+            {{pkg.duration}}
+        </span>
+
+    </div>
+
+    <div class="package-content">
+
+        <p class="location">
+            <i class="fas fa-location-dot"></i>
+            {{pkg.location}}
+        </p>
+
+        <h3>
+            {{pkg.title}}
+        </h3>
+
+        <p class="start">
+            Starts From
+        </p>
+
+        <h2 class="price">
+            ₹{{pkg.price}}
+        </h2>
+
+       <button>
+    Details
+</button>
+    </div>
+
+</div>

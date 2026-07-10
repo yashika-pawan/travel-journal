@@ -1,32 +1,92 @@
-.package-card {
-  background: #ffffff;
-  border-radius: 16px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-  display: flex;
-  flex-direction: column;
-  padding: 12px;
-  height: 100%;
+.package-card{
+    background:#fff;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+    transition:.35s;
 }
 
-.package-image img {
-  width: 100%;
-  height: 180px;
-  border-radius: 12px;
-  object-fit: cover;
+.package-card:hover{
+    transform:translateY(-8px);
 }
 
-.package-content {
-  padding: 15px 5px;
+.package-image{
+    position:relative;
 }
 
-/* Updated Button to match design look */
-.btn-details {
-  background-color: #1a3c34; /* Dark green/neutral tone from design */
-  color: white;
-  border: none;
-  padding: 8px 20px;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  cursor: pointer;
-  margin-top: 10px;
+.package-image img{
+    width:100%;
+    height:210px;
+    object-fit:cover;
+}
+
+.days{
+    position:absolute;
+    top:14px;
+    left:14px;
+    background:#fff;
+    padding:7px 15px;
+    border-radius:25px;
+    font-size:11px;
+    font-weight:600;
+}
+
+.package-content{
+    padding:22px;
+}
+
+.location{
+    font-size:13px;
+    color:#777;
+    margin-bottom:12px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+.location i{
+    color:#ef7f5b;
+}
+
+.package-content h3{
+    font-size:22px;
+    color:#16372f;
+    line-height:1.35;
+    margin-bottom:16px;
+}
+
+.start{
+    font-size:11px;
+    color:#999;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    margin-bottom:4px;
+}
+
+.price{
+    color:#ef7f5b;
+    font-size:34px;
+    font-weight:700;
+    margin-bottom:22px;
+}
+
+.package-content button{
+    width:140px;
+    padding:12px 0;
+    border:none;
+    border-radius:30px;
+    background:#16372f;
+    color:#fff;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
+    transition:.3s;
+}
+
+.package-content button:hover{
+    background:#ef7f5b;
 }

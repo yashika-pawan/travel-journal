@@ -1,1 +1,35 @@
-<p>newsletter works!</p>
+<section class="newsletter">
+
+    <div class="newsletter-box">
+
+        <h2>
+
+            Join The Adventure
+
+        </h2>
+
+        <p>
+
+            Subscribe and receive weekly travel inspiration directly in your inbox.
+
+        </p>
+
+        <div class="newsletter-form">
+
+            <input
+                type="email"
+                [(ngModel)]="email"
+                placeholder="Enter your email">
+
+            <button
+                (click)="subscribe()">
+
+                Subscribe
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>

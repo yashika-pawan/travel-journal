@@ -1,9 +1,15 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-blog-card',
-  imports: [],
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './blog-card.html',
-  styleUrl: './blog-card.css',
+  styleUrl: './blog-card.css'
 })
-export class BlogCard {}
+export class BlogCard {
+
+  @Input() blog:any;
+
+}
